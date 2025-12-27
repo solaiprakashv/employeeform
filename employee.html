@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form</title>
+</head>
+<body>
+
+<h3>Employee Form</h3>
+
+Name:
+<input type="text" id="name"><br><br>
+
+Designation:
+<input type="text" id="desig"><br><br>
+
+Salary:
+<input type="text" id="salary"><br><br>
+
+<button onclick="add()">Add</button>
+<button onclick="edit()">Edit</button>
+<button onclick="del()">Delete</button>
+
+<h3>Employee List</h3>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Salary</th>
+    </tr>
+    <tbody id="tbl"></tbody>
+</table>
+
+<script>
+    var selectedRow = null;
+
+    function add() {
+        var name = document.getElementById("name").value;
+        var desig = document.getElementById("desig").value;
+        var salary = document.getElementById("salary").value;
+
+        var table = document.getElementById("tbl");
+        var row = table.insertRow();
+
+        row.insertCell(0).innerHTML = name;
+        row.insertCell(1).innerHTML = desig;
+        row.insertCell(2).innerHTML = salary;
+
+        row.onclick = function () {
+            selectedRow = this;
+            document.getElementById("name").value = this.cells[0].innerHTML;
+            document.getElementById("desig").value = this.cells[1].innerHTML;
+            document.getElementById("salary").value = this.cells[2].innerHTML;
+        };
+
+        clear();
+    }
+
+    function edit() {
+        if (selectedRow == null) return;
+
+        selectedRow.cells[0].innerHTML =
+            document.getElementById("name").value;
+        selectedRow.cells[1].innerHTML =
+            document.getElementById("desig").value;
+        selectedRow.cells[2].innerHTML =
+            document.getElementById("salary").value;
+
+        clear();
+    }
+
+    function del() {
+        if (selectedRow == null) return;
+
+        selectedRow.remove();
+        selectedRow = null;
+        clear();
+    }
+
+    function clear() {
+        document.getElementById("name").value = "";
+        document.getElementById("desig").value = "";
+        document.getElementById("salary").value = "";
+    }
+</script>
+
+</body>
+</html>
